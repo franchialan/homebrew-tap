@@ -64,7 +64,7 @@ To   [now]: 2026-11-11
 Fetching 2026-11-10T00:00:00 → 2026-11-11T23:59:59 (UTC)
 ```
 
-Scripts and cron jobs (no terminal) never ask. With flags (UTC, format `YYYY-MM-DDTHH:MM:SS`):
+Scripts and cron jobs (no terminal) never ask. For large ranges prefer `-o report.csv` or `-o report.json`: HTML reports over 20,000 records print a warning, since browsers can't open files of hundreds of MB. With flags (UTC, format `YYYY-MM-DDTHH:MM:SS`):
 
 ```bash
 auditlog get --time-from 2026-11-10T00:00:00 --time-to 2026-11-11T23:59:59 -o report.html
