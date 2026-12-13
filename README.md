@@ -36,7 +36,7 @@ Lookup order: `-b <file>`, `$AUDITLOG_BINDING`, `./servicebinding.json`, then `~
 
 ### Web UI as a background service
 
-Same experience as `docker compose up -d`: the dashboard stays up at **http://localhost:8080** and starts again when you log in. Pick the range, search, and filter in the browser.
+Same experience as `docker compose up -d`: the dashboard stays up at **http://localhost:8080** and starts again when you log in. It only accepts connections from this machine, since it shows audit logs with your credentials. Pick the range, search, and filter in the browser.
 
 ```bash
 brew services start auditlog
@@ -44,7 +44,7 @@ brew services info auditlog     # status
 brew services stop auditlog
 ```
 
-Logs: `$(brew --prefix)/var/log/auditlog.log`. If the service shows an error, check that the binding file exists and that port 8080 is free.
+Logs: `$(brew --prefix)/var/log/auditlog.log`. If the service shows an error, check that the binding file exists and that port 8080 is free (`docker compose` uses it too). After `brew upgrade auditlog`, run `brew services restart auditlog`.
 
 ### Terminal
 
@@ -54,12 +54,12 @@ auditlog serve                  # web UI in this terminal instead of the backgro
 auditlog --version
 ```
 
-Without `--time-from` / `--time-to`, `auditlog get` asks for the range and shows the earliest date you can still retrieve (logs are kept for **90 days**). `YYYY-MM-DD` means the whole day; Enter keeps the default of the last 30 days:
+Without `--time-from` / `--time-to`, `auditlog get` asks for the range and shows the earliest date you can still retrieve (logs are kept for **90 days**). `YYYY-MM-DD` means the whole day; Enter keeps the default of **the last hour** (busy subaccounts produce more than 10,000 records per hour, so ranges longer than a day print a warning):
 
 ```text
 $ auditlog get -o report.html
 Audit logs are retained for 90 days (earliest: 2026-09-14T18:56:24 UTC).
-From [last 30 days]: 2026-11-10
+From [1 hour before To]: 2026-11-10
 To   [now]: 2026-11-11
 Fetching 2026-11-10T00:00:00 → 2026-11-11T23:59:59 (UTC)
 ```

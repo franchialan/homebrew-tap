@@ -1,8 +1,8 @@
 class Auditlog < Formula
   desc "CLI and web viewer for SAP BTP Audit Log Service"
   homepage "https://github.com/franchialan/kyma-audit-log"
-  url "https://github.com/franchialan/kyma-audit-log/archive/refs/tags/v1.0.5.tar.gz"
-  sha256 "2f60b01ceaf0a90f72466c687c2a2b6b40d4fdf695feb4465bc4b6ef70b97900"
+  url "https://github.com/franchialan/kyma-audit-log/archive/refs/tags/v1.0.6.tar.gz"
+  sha256 "add79840b0755b28f11ab3c6098235eed45005d16d8c1f72b5f0cb41a6886539"
   license "Apache-2.0"
   head "https://github.com/franchialan/kyma-audit-log.git", branch: "main"
 
@@ -41,12 +41,13 @@ class Auditlog < Formula
 
       auditlog finds it automatically (or use -b /path/to/file, or $AUDITLOG_BINDING).
 
-      Web UI in the background at http://localhost:8080:
+      Web UI in the background at http://localhost:8080 (this machine only):
 
         brew services start auditlog
         brew services stop auditlog
 
-      In the terminal (asks for the date range; logs are kept for 90 days):
+      In the terminal (asks for the date range; Enter = the last hour;
+      logs are kept for 90 days):
 
         auditlog get -o report.html
         auditlog get --time-from 2026-11-10T00:00:00 --time-to 2026-11-11T23:59:59 -o report.html
