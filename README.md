@@ -10,12 +10,12 @@ CLI and web viewer for the SAP BTP Audit Log Service. Source: [franchialan/kyma-
 
 ```bash
 brew tap franchialan/tap
-brew install franchialan/tap/auditlog
+brew install auditlog        # "brew install audit-log" works too
 ```
 
 ### Configure credentials
 
-Create a service binding file (for example `~/.config/auditlog/servicebinding.json`):
+Save the service binding as `~/.config/auditlog/servicebinding.json`. `auditlog` finds it automatically from any directory:
 
 ```json
 {
@@ -26,66 +26,62 @@ Create a service binding file (for example `~/.config/auditlog/servicebinding.js
 }
 ```
 
+```bash
+chmod 600 ~/.config/auditlog/servicebinding.json
+```
+
 You can get these values from SAP BTP Cockpit → Service Instances → `auditlog-management` → Service Key.
 
-### Usage
+Lookup order: `-b <file>`, `$AUDITLOG_BINDING`, `./servicebinding.json`, then `~/.config/auditlog/servicebinding.json`.
+
+### Web UI as a background service
+
+Same experience as `docker compose up -d`: the dashboard stays up at **http://localhost:8080** and starts again when you log in. Pick the range, search, and filter in the browser.
 
 ```bash
-auditlog get   -b ~/.config/auditlog/servicebinding.json                 # print logs (last 30 days)
-auditlog get   -b ~/.config/auditlog/servicebinding.json -o report.html  # export HTML report
-auditlog serve -b ~/.config/auditlog/servicebinding.json                 # web UI at http://localhost:8080
+brew services start auditlog
+brew services info auditlog     # status
+brew services stop auditlog
+```
+
+Logs: `$(brew --prefix)/var/log/auditlog.log`. If the service shows an error, check that the binding file exists and that port 8080 is free.
+
+### Terminal
+
+```bash
+auditlog get -o report.html     # asks for the date range
+auditlog serve                  # web UI in this terminal instead of the background
 auditlog --version
 ```
 
-### Time range
-
-Use `--time-from` and `--time-to` (UTC, format `YYYY-MM-DDTHH:MM:SS`). Logs can be retrieved for the **last 90 days** only.
-
-Without the flags, `auditlog get` asks for the range in the terminal, showing the earliest date you can still retrieve (`YYYY-MM-DD` means the whole day; Enter keeps the default of the last 30 days):
+Without `--time-from` / `--time-to`, `auditlog get` asks for the range and shows the earliest date you can still retrieve (logs are kept for **90 days**). `YYYY-MM-DD` means the whole day; Enter keeps the default of the last 30 days:
 
 ```text
-$ auditlog get -b ~/.config/auditlog/servicebinding.json -o report.html
+$ auditlog get -o report.html
 Audit logs are retained for 90 days (earliest: 2026-09-14T18:56:24 UTC).
 From [last 30 days]: 2026-11-10
 To   [now]: 2026-11-11
 Fetching 2026-11-10T00:00:00 → 2026-11-11T23:59:59 (UTC)
 ```
 
-Scripts and cron jobs (no terminal) never ask. With flags:
+Scripts and cron jobs (no terminal) never ask. With flags (UTC, format `YYYY-MM-DDTHH:MM:SS`):
 
 ```bash
-BINDING=~/.config/auditlog/servicebinding.json
-
-# Fixed range, exported as HTML
-auditlog get -b $BINDING \
-  --time-from 2026-11-01T00:00:00 \
-  --time-to   2026-11-20T23:59:59 \
-  -o report.html
+auditlog get --time-from 2026-11-10T00:00:00 --time-to 2026-11-11T23:59:59 -o report.html
 
 # Last 24 hours (macOS)
-auditlog get -b $BINDING \
+auditlog get \
   --time-from $(date -u -v-24H '+%Y-%m-%dT%H:%M:%S') \
   --time-to   $(date -u '+%Y-%m-%dT%H:%M:%S') \
   -o last-24h.csv
 
-# Last 24 hours (Linux)
-auditlog get -b $BINDING \
-  --time-from $(date -u -d '24 hours ago' '+%Y-%m-%dT%H:%M:%S') \
-  --time-to   $(date -u '+%Y-%m-%dT%H:%M:%S') \
-  -o last-24h.csv
-```
-
-In `serve` mode, pick the range in the browser (date pickers in UTC and quick buttons), or open it pre-filled and loaded:
-
-```bash
-auditlog serve -b $BINDING \
-  --time-from 2026-11-12T00:00:00 \
-  --time-to   2026-11-13T23:59:59
+# Web UI in the terminal, opened with a range already loaded
+auditlog serve --time-from 2026-11-12T00:00:00 --time-to 2026-11-13T23:59:59
 ```
 
 ### Update / Uninstall
 
 ```bash
-brew upgrade franchialan/tap/auditlog
-brew uninstall auditlog && brew untap franchialan/tap
+brew update && brew upgrade auditlog
+brew services stop auditlog; brew uninstall auditlog && brew untap franchialan/tap
 ```

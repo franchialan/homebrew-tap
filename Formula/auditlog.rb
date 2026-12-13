@@ -1,8 +1,8 @@
 class Auditlog < Formula
   desc "CLI and web viewer for SAP BTP Audit Log Service"
   homepage "https://github.com/franchialan/kyma-audit-log"
-  url "https://github.com/franchialan/kyma-audit-log/archive/refs/tags/v1.0.3.tar.gz"
-  sha256 "426b3430032c3b9cb931867276411be87370b516a1382ebeedd6fcfbf3525d22"
+  url "https://github.com/franchialan/kyma-audit-log/archive/refs/tags/v1.0.4.tar.gz"
+  sha256 "0be97a96af1d647f8bc1397ed3e0876ccbf20ea363953c8a1ab2cf5a870e1007"
   license "Apache-2.0"
   head "https://github.com/franchialan/kyma-audit-log.git", branch: "main"
 
@@ -18,9 +18,19 @@ class Auditlog < Formula
     system "go", "build", *std_go_args(ldflags:)
   end
 
+  # "brew services start auditlog" runs the web UI at http://localhost:8080.
+  # Restart only after a crash: a missing binding file exits with an error and
+  # should show up in "brew services" instead of restarting in a loop.
+  service do
+    run [opt_bin/"auditlog", "serve"]
+    keep_alive crashed: true
+    log_path var/"log/auditlog.log"
+    error_log_path var/"log/auditlog.log"
+  end
+
   def caveats
     <<~EOS
-      auditlog needs a service binding file with your SAP BTP Audit Log credentials:
+      Save your SAP BTP Audit Log credentials as ~/.config/auditlog/servicebinding.json:
 
         {
           "url": "https://<your-auditlog-service>.cfapps.<region>.hana.ondemand.com",
@@ -29,26 +39,19 @@ class Auditlog < Formula
           "clientSecret": "<your-client-secret>"
         }
 
-      By default it reads ./servicebinding.json. Use -b to point elsewhere:
+      auditlog finds it automatically (or use -b /path/to/file, or $AUDITLOG_BINDING).
 
-        auditlog get   -b ~/.config/auditlog/servicebinding.json
-        auditlog serve -b ~/.config/auditlog/servicebinding.json
+      Web UI in the background at http://localhost:8080:
 
-      Without --time-from/--time-to, "auditlog get" asks for the range in the
-      terminal. Logs can be retrieved for the last 90 days only.
+        brew services start auditlog
+        brew services stop auditlog
 
-      Filter by time range (UTC, format YYYY-MM-DDTHH:MM:SS):
+      In the terminal (asks for the date range; logs are kept for 90 days):
 
-        auditlog get -b ~/.config/auditlog/servicebinding.json \\
-          --time-from 2026-11-01T00:00:00 \\
-          --time-to   2026-11-20T23:59:59 \\
-          -o report.html
+        auditlog get -o report.html
+        auditlog get --time-from 2026-11-10T00:00:00 --time-to 2026-11-11T23:59:59 -o report.html
 
-      Open the web UI with a range pre-filled and loaded:
-
-        auditlog serve -b ~/.config/auditlog/servicebinding.json \\
-          --time-from 2026-11-12T00:00:00 \\
-          --time-to   2026-11-13T23:59:59
+      Service logs: #{var}/log/auditlog.log
     EOS
   end
 
