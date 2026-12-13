@@ -33,6 +33,13 @@ class Auditlog < Formula
 
         auditlog get   -b ~/.config/auditlog/servicebinding.json
         auditlog serve -b ~/.config/auditlog/servicebinding.json
+
+      Filter by time range (UTC, format YYYY-MM-DDTHH:MM:SS):
+
+        auditlog get -b ~/.config/auditlog/servicebinding.json \\
+          --time-from 2026-11-01T00:00:00 \\
+          --time-to   2026-11-20T23:59:59 \\
+          -o report.html
     EOS
   end
 

@@ -37,6 +37,34 @@ auditlog serve -b ~/.config/auditlog/servicebinding.json                 # web U
 auditlog --version
 ```
 
+### Time range
+
+Use `--time-from` and `--time-to` (UTC, format `YYYY-MM-DDTHH:MM:SS`). Without them, the API returns the last 30 days.
+
+```bash
+BINDING=~/.config/auditlog/servicebinding.json
+
+# Fixed range, exported as HTML
+auditlog get -b $BINDING \
+  --time-from 2026-11-01T00:00:00 \
+  --time-to   2026-11-20T23:59:59 \
+  -o report.html
+
+# Last 24 hours (macOS)
+auditlog get -b $BINDING \
+  --time-from $(date -u -v-24H '+%Y-%m-%dT%H:%M:%S') \
+  --time-to   $(date -u '+%Y-%m-%dT%H:%M:%S') \
+  -o last-24h.csv
+
+# Last 24 hours (Linux)
+auditlog get -b $BINDING \
+  --time-from $(date -u -d '24 hours ago' '+%Y-%m-%dT%H:%M:%S') \
+  --time-to   $(date -u '+%Y-%m-%dT%H:%M:%S') \
+  -o last-24h.csv
+```
+
+In `serve` mode, pick the range in the browser (date pickers and quick buttons).
+
 ### Update / Uninstall
 
 ```bash
