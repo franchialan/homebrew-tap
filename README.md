@@ -39,7 +39,19 @@ auditlog --version
 
 ### Time range
 
-Use `--time-from` and `--time-to` (UTC, format `YYYY-MM-DDTHH:MM:SS`). Without them, the API returns the last 30 days.
+Use `--time-from` and `--time-to` (UTC, format `YYYY-MM-DDTHH:MM:SS`). Logs can be retrieved for the **last 90 days** only.
+
+Without the flags, `auditlog get` asks for the range in the terminal, showing the earliest date you can still retrieve (`YYYY-MM-DD` means the whole day; Enter keeps the default of the last 30 days):
+
+```text
+$ auditlog get -b ~/.config/auditlog/servicebinding.json -o report.html
+Audit logs are retained for 90 days (earliest: 2026-09-14T18:56:24 UTC).
+From [last 30 days]: 2026-11-10
+To   [now]: 2026-11-11
+Fetching 2026-11-10T00:00:00 → 2026-11-11T23:59:59 (UTC)
+```
+
+Scripts and cron jobs (no terminal) never ask. With flags:
 
 ```bash
 BINDING=~/.config/auditlog/servicebinding.json

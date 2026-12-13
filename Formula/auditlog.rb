@@ -1,8 +1,8 @@
 class Auditlog < Formula
   desc "CLI and web viewer for SAP BTP Audit Log Service"
   homepage "https://github.com/franchialan/kyma-audit-log"
-  url "https://github.com/franchialan/kyma-audit-log/archive/refs/tags/v1.0.2.tar.gz"
-  sha256 "1e43f3add01070110d3745c567a1bb969d6627dbfc8edcc1a7db0ca220f5c143"
+  url "https://github.com/franchialan/kyma-audit-log/archive/refs/tags/v1.0.3.tar.gz"
+  sha256 "426b3430032c3b9cb931867276411be87370b516a1382ebeedd6fcfbf3525d22"
   license "Apache-2.0"
   head "https://github.com/franchialan/kyma-audit-log.git", branch: "main"
 
@@ -33,6 +33,9 @@ class Auditlog < Formula
 
         auditlog get   -b ~/.config/auditlog/servicebinding.json
         auditlog serve -b ~/.config/auditlog/servicebinding.json
+
+      Without --time-from/--time-to, "auditlog get" asks for the range in the
+      terminal. Logs can be retrieved for the last 90 days only.
 
       Filter by time range (UTC, format YYYY-MM-DDTHH:MM:SS):
 
