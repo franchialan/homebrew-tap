@@ -1,8 +1,8 @@
 class Auditlog < Formula
   desc "CLI and web viewer for SAP BTP Audit Log Service"
   homepage "https://github.com/franchialan/kyma-audit-log"
-  url "https://github.com/franchialan/kyma-audit-log/archive/refs/tags/v1.0.1.tar.gz"
-  sha256 "ae81c8063ab096526d9425f45b5bff0f8da2cce602cfc64fe3a0424ac106d0ee"
+  url "https://github.com/franchialan/kyma-audit-log/archive/refs/tags/v1.0.2.tar.gz"
+  sha256 "1e43f3add01070110d3745c567a1bb969d6627dbfc8edcc1a7db0ca220f5c143"
   license "Apache-2.0"
   head "https://github.com/franchialan/kyma-audit-log.git", branch: "main"
 
@@ -40,6 +40,12 @@ class Auditlog < Formula
           --time-from 2026-11-01T00:00:00 \\
           --time-to   2026-11-20T23:59:59 \\
           -o report.html
+
+      Open the web UI with a range pre-filled and loaded:
+
+        auditlog serve -b ~/.config/auditlog/servicebinding.json \\
+          --time-from 2026-11-12T00:00:00 \\
+          --time-to   2026-11-13T23:59:59
     EOS
   end
 

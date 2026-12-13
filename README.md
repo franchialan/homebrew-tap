@@ -63,7 +63,13 @@ auditlog get -b $BINDING \
   -o last-24h.csv
 ```
 
-In `serve` mode, pick the range in the browser (date pickers and quick buttons).
+In `serve` mode, pick the range in the browser (date pickers in UTC and quick buttons), or open it pre-filled and loaded:
+
+```bash
+auditlog serve -b $BINDING \
+  --time-from 2026-11-12T00:00:00 \
+  --time-to   2026-11-13T23:59:59
+```
 
 ### Update / Uninstall
 
