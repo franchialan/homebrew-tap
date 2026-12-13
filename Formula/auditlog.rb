@@ -1,8 +1,8 @@
 class Auditlog < Formula
   desc "CLI and web viewer for SAP BTP Audit Log Service"
   homepage "https://github.com/franchialan/kyma-audit-log"
-  url "https://github.com/franchialan/kyma-audit-log/archive/refs/tags/v1.0.4.tar.gz"
-  sha256 "0be97a96af1d647f8bc1397ed3e0876ccbf20ea363953c8a1ab2cf5a870e1007"
+  url "https://github.com/franchialan/kyma-audit-log/archive/refs/tags/v1.0.5.tar.gz"
+  sha256 "2f60b01ceaf0a90f72466c687c2a2b6b40d4fdf695feb4465bc4b6ef70b97900"
   license "Apache-2.0"
   head "https://github.com/franchialan/kyma-audit-log.git", branch: "main"
 

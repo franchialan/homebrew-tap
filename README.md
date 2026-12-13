@@ -85,3 +85,7 @@ auditlog serve --time-from 2026-11-12T00:00:00 --time-to 2026-11-13T23:59:59
 brew update && brew upgrade auditlog
 brew services stop auditlog; brew uninstall auditlog && brew untap franchialan/tap
 ```
+
+## License
+
+The formulae in this tap are licensed under the [Apache License 2.0](LICENSE), the same license as [auditlog](https://github.com/franchialan/kyma-audit-log) and the [SAP-samples/kyma-runtime-samples](https://github.com/SAP-samples/kyma-runtime-samples) project it is based on.
