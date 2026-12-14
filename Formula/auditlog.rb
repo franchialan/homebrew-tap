@@ -1,8 +1,8 @@
 class Auditlog < Formula
   desc "CLI and web viewer for SAP BTP Audit Log Service"
   homepage "https://github.com/franchialan/kyma-audit-log"
-  url "https://github.com/franchialan/kyma-audit-log/archive/refs/tags/v1.0.7.tar.gz"
-  sha256 "1dbf8a98b83f0da14079436a46f7fc70e290c252c3bfb615c2843cd1e9849339"
+  url "https://github.com/franchialan/kyma-audit-log/archive/refs/tags/v1.0.8.tar.gz"
+  sha256 "707423721bad36a8d6f8b017cac3add10aabb7af44af7783e14fb5ba71128650"
   license "Apache-2.0"
   head "https://github.com/franchialan/kyma-audit-log.git", branch: "main"
 
@@ -51,6 +51,7 @@ class Auditlog < Formula
 
         auditlog get -o report.html
         auditlog get --time-from 2026-11-10T00:00:00 --time-to 2026-11-11T23:59:59 -o report.html
+        auditlog get -n tmlp -o tmlp.json    # only one Kubernetes namespace
 
       Service logs: #{var}/log/auditlog.log
     EOS

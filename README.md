@@ -36,7 +36,7 @@ Lookup order: `-b <file>`, `$AUDITLOG_BINDING`, `./servicebinding.json`, then `~
 
 ### Web UI as a background service
 
-Same experience as `docker compose up -d`: the dashboard stays up at **http://localhost:8080** and starts again when you log in. It only accepts connections from this machine, since it shows audit logs with your credentials. Pick the range, search, and filter in the browser.
+Same experience as `docker compose up -d`: the dashboard stays up at **http://localhost:8080** and starts again when you log in. It only accepts connections from this machine, since it shows audit logs with your credentials. Pick the range, search, and filter by category or namespace in the browser.
 
 ```bash
 brew services start auditlog
@@ -74,6 +74,10 @@ auditlog get \
   --time-from $(date -u -v-24H '+%Y-%m-%dT%H:%M:%S') \
   --time-to   $(date -u '+%Y-%m-%dT%H:%M:%S') \
   -o last-24h.csv
+
+# Only some Kubernetes namespaces (repeat -n or use commas; "-" = records without a namespace)
+auditlog get -n tmlp -o tmlp.json
+auditlog get -n northstar,northstar-system -o northstar.csv
 
 # Web UI in the terminal, opened with a range already loaded
 auditlog serve --time-from 2026-11-12T00:00:00 --time-to 2026-11-13T23:59:59
