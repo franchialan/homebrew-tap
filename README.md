@@ -36,7 +36,7 @@ Lookup order: `-b <file>`, `$AUDITLOG_BINDING`, `./servicebinding.json`, then `~
 
 ### Web UI as a background service
 
-Same experience as `docker compose up -d`: the dashboard stays up at **http://localhost:8080** and starts again when you log in. It only accepts connections from this machine, since it shows audit logs with your credentials. Pick the range, search, and filter by category or namespace in the browser.
+Same experience as `docker compose up -d`: the dashboard stays up at **http://localhost:8080** and starts again when you log in. It only accepts connections from this machine, since it shows audit logs with your credentials. Pick the range, search, and filter by category or namespace in the browser. The dashboard reads the range in the background: records show up within seconds, and the namespace list keeps growing until the whole range is read (about 1.5 minutes for 4 busy hours, 15–20 minutes for 2 days).
 
 ```bash
 brew services start auditlog
