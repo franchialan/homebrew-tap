@@ -1,8 +1,8 @@
 class Auditlog < Formula
   desc "CLI and web viewer for SAP BTP Audit Log Service"
   homepage "https://github.com/franchialan/kyma-audit-log"
-  url "https://github.com/franchialan/kyma-audit-log/archive/refs/tags/v1.0.9.tar.gz"
-  sha256 "48e77be4544f20cc79474705087db5565fbffeb4619a68782bf74b8e15999cb3"
+  url "https://github.com/franchialan/kyma-audit-log/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "90094ed706767888beb24e62fc26bd215670885ac4b213c5bb101e37e3ab7890"
   license "Apache-2.0"
   head "https://github.com/franchialan/kyma-audit-log.git", branch: "main"
 
@@ -52,6 +52,11 @@ class Auditlog < Formula
         auditlog get -o report.html
         auditlog get --time-from 2026-11-10T00:00:00 --time-to 2026-11-11T23:59:59 -o report.html
         auditlog get -n tmlp -o tmlp.json    # only one Kubernetes namespace
+
+      Long ranges without the 20,000-record limit: keep the logs in Postgres
+      (loads the last 7 days once, then every 5 minutes only the new records):
+
+        auditlog serve --db-url postgres://user:pass@localhost:5432/auditlog --sync
 
       Service logs: #{var}/log/auditlog.log
     EOS
